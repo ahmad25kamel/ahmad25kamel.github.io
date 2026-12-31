@@ -1,13 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PrivTools — Free Privacy-First Online Tools</title>
-  <meta name="description" content="16 free, privacy-first online tools. Everything runs locally in your browser — no uploads, no tracking, no ads.">
+  <meta name="description" content="16 free tools for PDFs, images, audio, text and more. They run in your browser, so your files are never uploaded. No ads.">
   <meta name="keywords" content="free online tools, privacy tools, PDF tools, image tools, no upload, client-side, browser tools">
+  <meta property="og:title" content="PrivTools: edit files without uploading them">
+  <meta property="og:description" content="16 free tools for PDFs, images, audio, text and more. They run in your browser, so your files are never uploaded.">
+  <meta property="og:url" content="https://ahmad25kamel.github.io/">
   <link rel="canonical" href="https://ahmad25kamel.github.io/">
-  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('pt-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))</script>
   <link rel="stylesheet" href="assets/css/main.css">
   <script>
     if (navigator.doNotTrack !== '1' && !window.doNotTrack) {
@@ -21,217 +26,198 @@
       gtag('config', 'G-EK4W85EF5F', { anonymize_ip: true });
     }
   </script>
-  <style>
-    .site-nav {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(99,102,241,.97); backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(255,255,255,.15);
-    }
-    .site-nav .container { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-    .site-nav-logo { font-size: 1.15rem; font-weight: 800; color: #fff; }
-    .site-nav-logo:hover { text-decoration: none; opacity: .9; }
-    .site-nav-links { display: flex; align-items: center; gap: .25rem; }
-    .site-nav-link { color: rgba(255,255,255,.85); padding: .4rem .75rem; border-radius: 6px; font-size: .875rem; font-weight: 500; transition: all .2s ease; }
-    .site-nav-link:hover { color: #fff; background: rgba(255,255,255,.15); text-decoration: none; }
-    #theme-toggle { position: static; background: rgba(255,255,255,.2); color: #fff; border: none; padding: .4rem .75rem; border-radius: 6px; font-size: .85rem; font-weight: 500; display: inline-flex; align-items: center; gap: .3rem; cursor: pointer; transition: background .2s ease; box-shadow: none; }
-    #theme-toggle:hover { background: rgba(255,255,255,.3); }
-    [data-theme="dark"] .site-nav { background: rgba(17,24,39,.97); border-color: rgba(255,255,255,.07); }
-  </style>
 </head>
 <body>
 
-<nav class="site-nav" role="navigation">
+<nav class="navbar">
   <div class="container">
-    <a href="/" class="site-nav-logo">🔒 PrivTools</a>
-    <div class="site-nav-links">
-      <a href="#tools" class="site-nav-link">Tools</a>
-      <a href="#about" class="site-nav-link">About</a>
-      <a href="https://github.com/ahmad25kamel" target="_blank" rel="noopener noreferrer" class="site-nav-link">GitHub</a>
-      <button id="theme-toggle" aria-label="Toggle theme">🌙 <span>Dark</span></button>
+    <a href="/" class="nav-logo"><svg class="logo-mark" aria-hidden="true"><use href="assets/img/tools.svg#logo"/></svg>PrivTools</a>
+    <div class="nav-right">
+      <a href="#tools">Tools</a>
+      <a href="#about" class="nav-optional">About</a>
+      <a href="https://github.com/ahmad25kamel" target="_blank" rel="noopener noreferrer" class="nav-optional">GitHub</a>
+      <button id="theme-toggle" type="button">Dark mode</button>
     </div>
   </div>
 </nav>
 
-<section class="hero">
-  <div class="container">
-    <h1>Free Tools That Respect Your Privacy</h1>
-    <p>16 powerful utilities — all run locally in your browser. Zero uploads. Zero tracking. Zero cost.</p>
-    <a href="#tools" class="btn btn-lg" style="background:#fff;color:var(--primary);font-weight:700;border-radius:50px;">Explore Tools →</a>
-    <div class="hero-stats reveal">
-      <div class="stat"><div class="stat-num">16</div><div class="stat-label">Tools</div></div>
-      <div class="stat"><div class="stat-num">0</div><div class="stat-label">Uploads</div></div>
-      <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Free Forever</div></div>
-      <div class="stat"><div class="stat-num">8+</div><div class="stat-label">Years Experience</div></div>
-    </div>
-  </div>
-</section>
-
-<section id="tools" style="padding:2rem 0 3rem;">
-  <div class="container">
-    <h2 class="reveal" style="font-size:1.5rem;font-weight:700;margin-bottom:.25rem;">All Tools</h2>
-    <p class="text-muted reveal" style="margin-bottom:1.5rem;">Click any tool to open it — no installation needed.</p>
-    <div class="search-section reveal">
-      <div class="search-bar">
-        <input type="search" id="search-input" placeholder="Search tools…" aria-label="Search tools">
-      </div>
-      <div class="filter-bar" id="filter-bar">
-        <button class="filter-btn active" data-cat="all">All</button>
-        <button class="filter-btn" data-cat="pdf">PDF</button>
-        <button class="filter-btn" data-cat="image">Image</button>
-        <button class="filter-btn" data-cat="design">Design</button>
-        <button class="filter-btn" data-cat="security">Security</button>
-        <button class="filter-btn" data-cat="text">Text</button>
-        <button class="filter-btn" data-cat="utility">Utility</button>
-      </div>
-    </div>
-    <div class="tools-grid" id="tools-grid">
-      <a href="tools/qr-tools.html" class="tool-card reveal" data-cat="utility" data-name="qr code generator reader scanner">
-        <div class="tool-card-icon">📱</div>
-        <div class="tool-card-name">QR Code Tools</div>
-        <div class="tool-card-desc">Generate QR codes from text/URL, or scan/read QR codes from images and camera.</div>
-        <span class="tool-card-badge">Utility</span>
-      </a>
-      <a href="tools/pdf-to-image.html" class="tool-card reveal" data-cat="pdf" data-name="pdf to image convert png jpg">
-        <div class="tool-card-icon">🖼️</div>
-        <div class="tool-card-name">PDF to Image</div>
-        <div class="tool-card-desc">Convert PDF pages to PNG or JPEG images. Download all pages as ZIP.</div>
-        <span class="tool-card-badge">PDF</span>
-      </a>
-      <a href="tools/split-pdf.html" class="tool-card reveal" data-cat="pdf" data-name="split pdf pages extract separate">
-        <div class="tool-card-icon">✂️</div>
-        <div class="tool-card-name">Split PDF</div>
-        <div class="tool-card-desc">Split a PDF into individual pages or extract specific page ranges.</div>
-        <span class="tool-card-badge">PDF</span>
-      </a>
-      <a href="tools/merge-pdf.html" class="tool-card reveal" data-cat="pdf" data-name="merge pdf combine join multiple">
-        <div class="tool-card-icon">📎</div>
-        <div class="tool-card-name">Merge PDF</div>
-        <div class="tool-card-desc">Combine multiple PDF files into one. Drag to reorder before merging.</div>
-        <span class="tool-card-badge">PDF</span>
-      </a>
-      <a href="tools/compress-image.html" class="tool-card reveal" data-cat="image" data-name="compress image reduce size jpg png webp">
-        <div class="tool-card-icon">🗜️</div>
-        <div class="tool-card-name">Compress Image</div>
-        <div class="tool-card-desc">Reduce image file size with adjustable quality. Supports JPG, PNG, WebP.</div>
-        <span class="tool-card-badge">Image</span>
-      </a>
-      <a href="tools/resize-image.html" class="tool-card reveal" data-cat="image" data-name="resize image width height scale dimensions">
-        <div class="tool-card-icon">📐</div>
-        <div class="tool-card-name">Resize Image</div>
-        <div class="tool-card-desc">Resize images to exact dimensions with aspect ratio lock.</div>
-        <span class="tool-card-badge">Image</span>
-      </a>
-      <a href="tools/color-palette-generator.html" class="tool-card reveal" data-cat="design" data-name="color palette generator harmony random extract">
-        <div class="tool-card-icon">🎨</div>
-        <div class="tool-card-name">Color Palette Generator</div>
-        <div class="tool-card-desc">Generate random palettes, harmony colors, or extract colors from images.</div>
-        <span class="tool-card-badge">Design</span>
-      </a>
-      <a href="tools/css-gradient-generator.html" class="tool-card reveal" data-cat="design" data-name="css gradient linear radial generator code">
-        <div class="tool-card-icon">🌈</div>
-        <div class="tool-card-name">CSS Gradient Generator</div>
-        <div class="tool-card-desc">Create CSS gradients visually with color stops and angle controls.</div>
-        <span class="tool-card-badge">Design</span>
-      </a>
-      <a href="tools/password-generator.html" class="tool-card reveal" data-cat="security" data-name="password generator passphrase strength checker">
-        <div class="tool-card-icon">🔐</div>
-        <div class="tool-card-name">Password Generator</div>
-        <div class="tool-card-desc">Generate strong passwords or passphrases. Check password strength.</div>
-        <span class="tool-card-badge">Security</span>
-      </a>
-      <a href="tools/hash-checksum-tools.html" class="tool-card reveal" data-cat="security" data-name="hash checksum md5 sha256 sha1 file integrity verify">
-        <div class="tool-card-icon">🔍</div>
-        <div class="tool-card-name">Hash &amp; Checksum</div>
-        <div class="tool-card-desc">Generate MD5, SHA-1, SHA-256, SHA-512 hashes. Verify file integrity.</div>
-        <span class="tool-card-badge">Security</span>
-      </a>
-      <a href="tools/text-markdown-converter.html" class="tool-card reveal" data-cat="text" data-name="text markdown converter html preview">
-        <div class="tool-card-icon">📝</div>
-        <div class="tool-card-name">Text ↔ Markdown</div>
-        <div class="tool-card-desc">Convert plain text to Markdown and Markdown to HTML. Live preview.</div>
-        <span class="tool-card-badge">Text</span>
-      </a>
-      <a href="tools/csv-json-converter.html" class="tool-card reveal" data-cat="text" data-name="csv json converter validator transform data">
-        <div class="tool-card-icon">🔄</div>
-        <div class="tool-card-name">CSV ↔ JSON Converter</div>
-        <div class="tool-card-desc">Convert CSV to JSON and vice versa. Validate and analyze data.</div>
-        <span class="tool-card-badge">Text</span>
-      </a>
-      <a href="tools/unit-converter.html" class="tool-card reveal" data-cat="utility" data-name="unit converter length weight temperature area volume speed">
-        <div class="tool-card-icon">📏</div>
-        <div class="tool-card-name">Unit Converter</div>
-        <div class="tool-card-desc">Convert length, weight, temperature, area, volume, speed, and more.</div>
-        <span class="tool-card-badge">Utility</span>
-      </a>
-      <a href="tools/bulk-file-renamer.html" class="tool-card reveal" data-cat="utility" data-name="bulk file renamer batch rename pattern prefix suffix">
-        <div class="tool-card-icon">📁</div>
-        <div class="tool-card-name">Bulk File Renamer</div>
-        <div class="tool-card-desc">Rename multiple files with patterns, prefix/suffix, or find-replace.</div>
-        <span class="tool-card-badge">Utility</span>
-      </a>
-      <a href="tools/simple-invoice-generator.html" class="tool-card reveal" data-cat="utility" data-name="invoice generator freelancer billing print">
-        <div class="tool-card-icon">🧾</div>
-        <div class="tool-card-name">Invoice Generator</div>
-        <div class="tool-card-desc">Create professional invoices with auto-calculated totals. Print or save.</div>
-        <span class="tool-card-badge">Utility</span>
-      </a>
-      <a href="tools/audio-trimmer-converter.html" class="tool-card reveal" data-cat="utility" data-name="audio trimmer converter mp3 wav ogg trim cut">
-        <div class="tool-card-icon">🎵</div>
-        <div class="tool-card-name">Audio Trimmer</div>
-        <div class="tool-card-desc">Trim audio files and convert between MP3, WAV, and OGG formats.</div>
-        <span class="tool-card-badge">Utility</span>
-      </a>
-    </div>
-    <p id="no-results" class="text-center text-muted" style="padding:2rem;display:none;">No tools match your search.</p>
-  </div>
-</section>
-
-<section id="about" style="background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:4rem 0;">
-  <div class="container">
-    <div class="about-grid">
+<main>
+  <header class="hero">
+    <div class="container">
       <div>
-        <h2 class="reveal" style="font-size:1.6rem;margin-bottom:.5rem;">About Ahmad Kamel</h2>
-        <p class="reveal text-muted" style="margin-bottom:1rem;">Full-stack developer from Pontianak, Indonesia. 8+ years building web applications and 50+ projects delivered. PrivTools is my contribution to a faster, more private web — all utilities run client-side so your data never leaves your device.</p>
-        <div class="skill-tags reveal">
-          <span class="skill-tag">JavaScript</span><span class="skill-tag">TypeScript</span><span class="skill-tag">React</span><span class="skill-tag">Node.js</span><span class="skill-tag">Angular</span><span class="skill-tag">HTML / CSS</span><span class="skill-tag">Web APIs</span><span class="skill-tag">Git</span>
-        </div>
-        <div class="reveal" style="margin-top:1.25rem;display:flex;gap:.75rem;flex-wrap:wrap;">
-          <a href="https://github.com/ahmad25kamel" target="_blank" rel="noopener noreferrer" class="btn btn-gray btn-sm">GitHub</a>
-          <a href="https://linkedin.com/in/ahmad25kamel" target="_blank" rel="noopener noreferrer" class="btn btn-gray btn-sm">LinkedIn</a>
-          <a href="mailto:ahmad25kamel@gmail.com" class="btn btn-gray btn-sm">Email</a>
-        </div>
+        <h1>Edit files without uploading them</h1>
+        <p>Sixteen free tools for PDFs, images, audio, text and more. They run inside this browser tab, so your files stay on your device.</p>
       </div>
-      <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-content:start;">
-        <div class="stat-card"><div class="stat-card-num">16</div><div class="stat-card-label">Free Tools</div></div>
-        <div class="stat-card"><div class="stat-card-num">8+</div><div class="stat-card-label">Years Exp.</div></div>
-        <div class="stat-card"><div class="stat-card-num">50+</div><div class="stat-card-label">Projects</div></div>
-        <div class="stat-card"><div class="stat-card-num">0</div><div class="stat-card-label">Data Uploaded</div></div>
+      <div>
+        <button type="button" class="file-drop" id="file-drop">
+          <strong id="drop-title">Drop a file to see which tools fit it</strong>
+          <span id="drop-hint">Or click to choose one. It is read here and never sent anywhere.</span>
+        </button>
+        <input type="file" id="file-pick" multiple hidden>
       </div>
     </div>
-  </div>
-</section>
+  </header>
 
-<footer class="site-footer">
+  <section id="tools" aria-labelledby="tools-title">
+    <div class="container">
+      <div class="board-head">
+        <div>
+          <h2 id="tools-title">Pick a tool</h2>
+          <p class="board-status"><span id="status" role="status">No sign-up and nothing to install.</span><button type="button" id="reset" hidden>Show all tools</button></p>
+        </div>
+        <div class="tool-search">
+          <label for="search-input">Search tools</label>
+          <input type="search" id="search-input" class="form-input" autocomplete="off">
+        </div>
+      </div>
+      <div class="board" id="board">
+      <section class="tool-group" aria-labelledby="g-pdfs">
+        <h3 id="g-pdfs">PDFs</h3>
+        <ul>
+          <li><a href="tools/merge-pdf.html" class="tool" data-name="merge pdf combine join multiple" data-takes="pdf">
+            <span class="peg" aria-hidden="true"><svg class="paint"><use href="assets/img/tools.svg#merge-pdf"/></svg><svg class="lift"><use href="assets/img/tools.svg#merge-pdf"/></svg></span>
+            <span class="tool-name">Merge PDF</span>
+            <span class="tool-desc">Combine PDFs into one file, in the order you drag them.</span>
+          </a></li>
+          <li><a href="tools/split-pdf.html" class="tool" data-name="split pdf pages extract separate" data-takes="pdf">
+            <span class="peg" aria-hidden="true"><svg class="paint"><use href="assets/img/tools.svg#split-pdf"/></svg><svg class="lift"><use href="assets/img/tools.svg#split-pdf"/></svg></span>
+            <span class="tool-name">Split PDF</span>
+            <span class="tool-desc">Save single pages or pull out a page range.</span>
+          </a></li>
+          <li><a href="tools/pdf-to-image.html" class="tool" data-name="pdf to image convert png jpg" data-takes="pdf">
+            <span class="peg" aria-hidden="true"><svg class="paint"><use href="assets/img/tools.svg#pdf-to-image"/></svg><svg class="lift"><use href="assets/img/tools.svg#pdf-to-image"/></svg></span>
+            <span class="tool-name">PDF to Image</span>
+            <span class="tool-desc">Turn pages into PNG or JPEG, all in one ZIP.</span>
+          </a></li>
+        </ul>
+      </section>
+      <section class="tool-group" aria-labelledby="g-images">
+        <h3 id="g-images">Images and audio</h3>
+        <ul>
+          <li><a href="tools/compress-image.html" class="tool" data-name="compress image reduce size jpg png webp photo" data-takes="image">
+            <span class="peg" aria-hidden="true"><svg class="paint"><use href="assets/img/tools.svg#compress-image"/></svg><svg class="lift"><use href="assets/img/tools.svg#compress-image"/></svg></span>
+            <span class="tool-name">Compress Image</span>
+            <span class="tool-desc">Shrink JPG, PNG or WebP files with a quality slider.</span>
+          </a></li>
+          <li><a href="tools/resize-image.html" class="tool" data-name="resize image width height scale dimensions photo" data-takes="image">
+            <span class="peg" aria-hidden="true"><svg class="paint"><use href="assets/img/tools.svg#resize-image"/></svg><svg class="lift"><use href="assets/img/tools.svg#resize-image"/></svg></span>
+            <span class="tool-name">Resize Image</span>
+            <span class="tool-desc">Set exact dimensions and keep the proportions.</span>
+          </a></li>
+          <li><a href="tools/audio-trimmer-converter.html" class="tool" data-name="audio trimmer converter mp3 wav ogg trim cut sound music" data-takes="audio">
+            <span class="peg" aria-hidden="true"><svg class="paint"><use href="assets/img/tools.svg#audio-trimmer-converter"/></svg><svg class="lift"><use href="assets/img/tools.svg#audio-trimmer-converter"/></svg></span>
+            <span class="tool-name">Audio Trimmer</span>
+            <span class="tool-desc">Cut a clip and convert between audio formats.</span>
+          </a></li>
+        </ul>
+      </section>
+      <section class="tool-group" aria-labelledby="g-text">
+        <h3 id="g-text">Text and files</h3>
+        <ul>
+          <li><a href="tools/text-markdown-converter.html" class="tool" data-name="text markdown converter html preview" data-takes="">
+            <span class="peg" aria-hidden="true"><svg class="paint"><use href="assets/img/tools.svg#text-markdown-converter"/></svg><svg class="lift"><use href="assets/img/tools.svg#text-markdown-converter"/></svg></span>
+            <span class="tool-name">Text ↔ Markdown</span>
+            <span class="tool-desc">Convert text to Markdown, or Markdown to HTML, with a preview.</span>
+          </a></li>
+          <li><a href="tools/csv-json-converter.html" class="tool" data-name="csv json converter validator transform data" data-takes="csv json">
+            <span class="peg" aria-hidden="true"><svg class="paint"><use href="assets/img/tools.svg#csv-json-converter"/></svg><svg class="lift"><use href="assets/img/tools.svg#csv-json-converter"/></svg></span>
+            <span class="tool-name">CSV ↔ JSON</span>
+            <span class="tool-desc">Convert either way and check the data is valid.</span>
+          </a></li>
+          <li><a href="tools/bulk-file-renamer.html" class="tool" data-name="bulk file renamer batch rename pattern prefix suffix" data-takes="any">
+            <span class="peg" aria-hidden="true"><svg class="paint"><use href="assets/img/tools.svg#bulk-file-renamer"/></svg><svg class="lift"><use href="assets/img/tools.svg#bulk-file-renamer"/></svg></span>
+            <span class="tool-name">Bulk File Renamer</span>
+            <span class="tool-desc">Rename many files with a pattern, prefix or find and replace.</span>
+          </a></li>
+        </ul>
+      </section>
+      <section class="tool-group" aria-labelledby="g-everyday">
+        <h3 id="g-everyday">Everyday</h3>
+        <ul>
+          <li><a href="tools/qr-tools.html" class="tool" data-name="qr code generator reader scanner" data-takes="image">
+            <span class="peg" aria-hidden="true"><svg class="paint"><use href="assets/img/tools.svg#qr-tools"/></svg><svg class="lift"><use href="assets/img/tools.svg#qr-tools"/></svg></span>
+            <span class="tool-name">QR Code Tools</span>
+            <span class="tool-desc">Make a QR code, or read one from a picture or camera.</span>
+          </a></li>
+          <li><a href="tools/unit-converter.html" class="tool" data-name="unit converter length weight temperature area volume speed" data-takes="">
+            <span class="peg" aria-hidden="true"><svg class="paint"><use href="assets/img/tools.svg#unit-converter"/></svg><svg class="lift"><use href="assets/img/tools.svg#unit-converter"/></svg></span>
+            <span class="tool-name">Unit Converter</span>
+            <span class="tool-desc">Length, weight, temperature, area, volume and speed.</span>
+          </a></li>
+          <li><a href="tools/simple-invoice-generator.html" class="tool" data-name="invoice generator freelancer billing print" data-takes="">
+            <span class="peg" aria-hidden="true"><svg class="paint"><use href="assets/img/tools.svg#simple-invoice-generator"/></svg><svg class="lift"><use href="assets/img/tools.svg#simple-invoice-generator"/></svg></span>
+            <span class="tool-name">Invoice Generator</span>
+            <span class="tool-desc">Fill in an invoice with totals worked out, then print it.</span>
+          </a></li>
+        </ul>
+      </section>
+      <section class="tool-group" aria-labelledby="g-design">
+        <h3 id="g-design">Design</h3>
+        <ul>
+          <li><a href="tools/color-palette-generator.html" class="tool" data-name="color colour palette generator harmony random extract" data-takes="image">
+            <span class="peg" aria-hidden="true"><svg class="paint"><use href="assets/img/tools.svg#color-palette-generator"/></svg><svg class="lift"><use href="assets/img/tools.svg#color-palette-generator"/></svg></span>
+            <span class="tool-name">Color Palette</span>
+            <span class="tool-desc">Make a palette, or pull one from a picture.</span>
+          </a></li>
+          <li><a href="tools/css-gradient-generator.html" class="tool" data-name="css gradient linear radial generator code" data-takes="">
+            <span class="peg" aria-hidden="true"><svg class="paint"><use href="assets/img/tools.svg#css-gradient-generator"/></svg><svg class="lift"><use href="assets/img/tools.svg#css-gradient-generator"/></svg></span>
+            <span class="tool-name">CSS Gradient</span>
+            <span class="tool-desc">Mix a gradient by eye and copy the CSS.</span>
+          </a></li>
+        </ul>
+      </section>
+      <section class="tool-group" aria-labelledby="g-security">
+        <h3 id="g-security">Security</h3>
+        <ul>
+          <li><a href="tools/password-generator.html" class="tool" data-name="password generator passphrase strength checker" data-takes="">
+            <span class="peg" aria-hidden="true"><svg class="paint"><use href="assets/img/tools.svg#password-generator"/></svg><svg class="lift"><use href="assets/img/tools.svg#password-generator"/></svg></span>
+            <span class="tool-name">Password Generator</span>
+            <span class="tool-desc">Make strong passwords or passphrases, and test yours.</span>
+          </a></li>
+          <li><a href="tools/hash-checksum-tools.html" class="tool" data-name="hash checksum md5 sha256 sha1 sha512 file integrity verify" data-takes="any">
+            <span class="peg" aria-hidden="true"><svg class="paint"><use href="assets/img/tools.svg#hash-checksum-tools"/></svg><svg class="lift"><use href="assets/img/tools.svg#hash-checksum-tools"/></svg></span>
+            <span class="tool-name">Hash &amp; Checksum</span>
+            <span class="tool-desc">Get MD5 or SHA hashes and verify a download.</span>
+          </a></li>
+        </ul>
+      </section>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="container">
+      <h2 id="about-title">Made by Ahmad Kamel</h2>
+      <div>
+        <p>I am a full-stack developer from Pontianak, Indonesia. I have built web applications for more than 8 years and delivered over 50 projects, mostly with JavaScript, TypeScript, React, Angular and Node.js.</p>
+        <p>PrivTools is my contribution to a faster, more private web.</p>
+        <p><a href="https://github.com/ahmad25kamel" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com/in/ahmad25kamel" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:ahmad25kamel@gmail.com">Email</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer home-footer">
   <div class="container">
     <div class="footer-links">
-      <a href="https://github.com/ahmad25kamel/ahmad25kamel.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://saweria.co/ahmad25kamel" target="_blank" rel="noopener noreferrer">☕ Saweria</a>
-      <a href="https://github.com/sponsors/ahmad25kamel" target="_blank" rel="noopener noreferrer">💖 Sponsors</a>
+      <a href="https://github.com/ahmad25kamel/ahmad25kamel.github.io" target="_blank" rel="noopener noreferrer">Source code</a>
+      <a href="https://saweria.co/ahmad25kamel" target="_blank" rel="noopener noreferrer">Saweria</a>
+      <a href="https://github.com/sponsors/ahmad25kamel" target="_blank" rel="noopener noreferrer">GitHub Sponsors</a>
       <a href="sitemap.xml">Sitemap</a>
     </div>
-    <p>All tools run locally in your browser — no data is ever sent to a server.</p>
-    <p style="margin-top:.4rem;font-size:.75rem;">© <span id="yr"></span> Ahmad Kamel · Pontianak, Indonesia</p>
+    <p>Files you open in these tools are never sent to a server. This home page counts visits with Google Analytics, unless your browser sends Do Not Track. The tool pages have no analytics.</p>
+    <p>© <span id="yr"></span> Ahmad Kamel, Pontianak, Indonesia</p>
   </div>
 </footer>
 
 <button id="support-fab" aria-label="Support this project">☕ Support</button>
-<div id="support-modal" class="hidden" role="dialog" aria-modal="true">
+<div id="support-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="support-title">
   <div class="modal-box">
-    <h3 class="modal-title">Support This Project</h3>
+    <h2 class="modal-title" id="support-title">Support this project</h2>
     <p class="modal-body">These tools are free and run entirely in your browser. If they've been helpful, consider supporting!</p>
     <div style="display:flex;flex-direction:column;gap:.6rem;">
-      <a href="https://saweria.co/ahmad25kamel" target="_blank" rel="noopener noreferrer" class="btn btn-lg" style="background:#f97316;color:#fff;justify-content:center;">☕ Saweria (Indonesia)</a>
-      <a href="https://github.com/sponsors/ahmad25kamel" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-primary" style="justify-content:center;">💖 GitHub Sponsors</a>
+      <a href="https://saweria.co/ahmad25kamel" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-primary">☕ Saweria (Indonesia)</a>
+      <a href="https://github.com/sponsors/ahmad25kamel" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-gray">💖 GitHub Sponsors</a>
     </div>
     <button id="support-modal-close" class="btn btn-gray" style="width:100%;margin-top:.75rem;">Close</button>
   </div>
@@ -239,31 +225,84 @@
 
 <script src="assets/js/shared.js"></script>
 <script>
-  document.getElementById('yr').textContent = new Date().getFullYear();
-  var cards = Array.from(document.querySelectorAll('.tool-card'));
-  var noRes = document.getElementById('no-results');
-  var searchInput = document.getElementById('search-input');
-  var filterBtns = document.querySelectorAll('.filter-btn');
-  var activeFilter = 'all';
-  function filterCards() {
-    var q = searchInput.value.toLowerCase().trim();
-    var shown = 0;
-    cards.forEach(function(c) {
-      var ok = (activeFilter === 'all' || c.dataset.cat === activeFilter) && c.dataset.name.includes(q);
-      c.style.display = ok ? '' : 'none';
-      if (ok) shown++;
-    });
-    noRes.style.display = shown === 0 ? '' : 'none';
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  $('yr').textContent = new Date().getFullYear();
+  var tools = Array.from(document.querySelectorAll('.tool'));
+  var drop = $('file-drop'), pick = $('file-pick'), search = $('search-input'), status = $('status'), reset = $('reset');
+  var intro = { title: $('drop-title').textContent, hint: $('drop-hint').textContent, status: status.textContent };
+  var held = [];
+
+  function kindOf(f) {
+    var ext = f.name.toLowerCase().split('.').pop();
+    if (f.type === 'application/pdf' || ext === 'pdf') return 'pdf';
+    if (f.type.indexOf('image/') === 0) return 'image';
+    if (f.type.indexOf('audio/') === 0) return 'audio';
+    return ext === 'csv' || ext === 'json' ? ext : 'other';
   }
-  searchInput.addEventListener('input', filterCards);
-  filterBtns.forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      filterBtns.forEach(function(b){ b.classList.remove('active'); });
-      btn.classList.add('active');
-      activeFilter = btn.dataset.cat;
-      filterCards();
+  function size(n) {
+    return n < 1024 ? n + ' bytes' : n < 1048576 ? Math.round(n / 1024) + ' KB' : (n / 1048576).toFixed(1) + ' MB';
+  }
+
+  function update() {
+    var q = search.value.toLowerCase().trim();
+    var kinds = held.map(kindOf), shown = 0;
+    tools.forEach(function (t) {
+      var takes = t.dataset.takes.split(' ');
+      var text = (t.dataset.name + ' ' + t.textContent).toLowerCase();
+      var fits = kinds.every(function (k) { return takes.indexOf('any') >= 0 || takes.indexOf(k) >= 0; });
+      var on = fits && text.indexOf(q) >= 0;
+      t.classList.toggle('off', !on);
+      if (on) { t.removeAttribute('tabindex'); t.removeAttribute('aria-disabled'); shown++; }
+      else { t.tabIndex = -1; t.setAttribute('aria-disabled', 'true'); }
     });
+    drop.classList.toggle('held', held.length > 0);
+    $('drop-title').textContent = !held.length ? intro.title : held.length === 1 ? held[0].name : held.length + ' files ready';
+    $('drop-hint').textContent = !held.length ? intro.hint
+      : size(held.reduce(function (n, f) { return n + f.size; }, 0)) + ', still on your device. Pick a tool below and it opens there.';
+    $('drop-title').style.overflowWrap = 'anywhere';
+    var active = q || held.length;
+    reset.hidden = !active;
+    status.textContent = !active ? intro.status
+      : !shown ? 'No tool matches. Try another word.'
+      : shown + (shown === 1 ? ' tool' : ' tools') + (held.length ? (shown === 1 ? ' fits ' : ' fit ') + (held.length === 1 ? 'your file.' : 'your files.') : (shown === 1 ? ' matches.' : ' match.'));
+  }
+
+  function hold(files) {
+    if (!files.length) return;
+    held = Array.from(files);
+    search.value = '';
+    update();
+    $('tools').scrollIntoView({ block: innerWidth > 960 ? 'nearest' : 'start' });
+  }
+
+  drop.addEventListener('click', function () { pick.click(); });
+  pick.addEventListener('change', function () { hold(pick.files); pick.value = ''; });
+  search.addEventListener('input', update);
+  reset.addEventListener('click', function () { held = []; search.value = ''; update(); search.focus(); });
+
+  /* A file can be dropped anywhere on the page */
+  document.addEventListener('dragover', function (e) {
+    if (Array.from(e.dataTransfer.types).indexOf('Files') < 0) return;
+    e.preventDefault(); drop.classList.add('over');
   });
+  document.addEventListener('dragleave', function (e) { if (!e.relatedTarget) drop.classList.remove('over'); });
+  document.addEventListener('drop', function (e) {
+    drop.classList.remove('over');
+    if (!e.dataTransfer.files.length) return;
+    e.preventDefault(); hold(e.dataTransfer.files);
+  });
+
+  $('board').addEventListener('click', function (e) {
+    var a = e.target.closest('.tool');
+    if (!a) return;
+    if (a.classList.contains('off')) { e.preventDefault(); return; }
+    if (!held.length || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var href = a.href;
+    window.handOffFiles(held).then(function () { location.href = href + '#file'; }, function () { location.href = href; });
+  });
+})();
 </script>
 </body>
 </html>

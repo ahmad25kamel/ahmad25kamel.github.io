@@ -4,30 +4,35 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Audio Trimmer &amp; Converter – PrivTools</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+  <script>try{var t=localStorage.getItem('pt-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))</script>
   <link rel="stylesheet" href="../assets/css/main.css" />
   <style>
     .format-option { display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .75rem;border-radius:6px;border:1.5px solid var(--border);cursor:pointer;font-size:.9rem;transition:all .15s; }
     .format-option input { accent-color:var(--primary); }
-    .format-option:has(input:checked) { border-color:var(--primary);background:var(--primary-muted,rgba(99,102,241,.08)); }
+    .format-option:has(input:checked) { border-color:var(--primary);background:var(--primary-muted,var(--tint)); }
     .processing-overlay { position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;gap:1rem;color:#fff; }
   </style>
 </head>
 <body>
 <nav class="navbar">
   <div class="container">
-    <a href="/" class="nav-logo">🔒 PrivTools</a>
+    <a href="/" class="nav-logo"><svg class="logo-mark" aria-hidden="true"><use href="../assets/img/tools.svg#logo"/></svg>PrivTools</a>
     <span class="nav-breadcrumb">Tools › Audio Trimmer &amp; Converter</span>
     <div class="nav-right">
-      <a href="/" class="btn-back">← Back</a>
-      <button id="theme-toggle" aria-label="Toggle theme"></button>
+      <a href="/" class="btn-back">All tools</a>
+      <button id="theme-toggle" type="button">Dark mode</button>
     </div>
   </div>
 </nav>
 
 <header class="tool-hero">
-  <div class="container">
+  <div class="container tool-hero-inner">
+    <svg class="tool-hero-icon" aria-hidden="true"><use href="../assets/img/tools.svg#audio-trimmer-converter"/></svg>
+    <div>
     <h1>Audio Trimmer &amp; Converter</h1>
     <p>Trim audio, convert formats, and adjust quality — all processed locally in your browser.</p>
+    </div>
   </div>
 </header>
 
@@ -35,7 +40,6 @@
   <!-- Drop Zone -->
   <div id="dropZoneSection">
     <div id="dropZone" class="drop-zone" style="max-width:600px;">
-      <div class="drop-zone-icon">🎵</div>
       <div class="drop-zone-title">Drop an audio file here</div>
       <div class="drop-zone-hint">MP3, WAV, OGG, FLAC, AAC, M4A and more — or click to select</div>
       <input id="audioInput" type="file" accept="audio/*" style="display:none;" />
@@ -55,7 +59,7 @@
       <div class="waveform-wrap" style="position:relative;overflow:hidden;border-radius:6px;background:#1e1e2e;height:80px;cursor:pointer;">
         <div class="waveform" id="waveform" style="width:100%;height:100%;position:relative;">
           <canvas id="waveformCanvas" style="width:100%;height:100%;display:block;"></canvas>
-          <div class="trim-region" id="trimRegion" style="position:absolute;top:0;bottom:0;background:rgba(99,102,241,.25);border-left:2px solid #6366f1;border-right:2px solid #6366f1;pointer-events:none;"></div>
+          <div class="trim-region" id="trimRegion" style="position:absolute;top:0;bottom:0;background:rgba(245,184,61,.25);border-left:2px solid #f5b83d;border-right:2px solid #f5b83d;pointer-events:none;"></div>
           <div class="playhead" id="playhead" style="position:absolute;top:0;bottom:0;width:2px;background:#f59e0b;pointer-events:none;left:0;"></div>
         </div>
       </div>
@@ -84,7 +88,7 @@
     <!-- Trim controls -->
     <div class="card" style="margin-top:1rem;">
       <div class="card-title">Trim Region</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;">
+      <div style="display:grid;grid-template-columns:var(--cols-3);gap:1rem;">
         <div class="form-group">
           <label class="form-label" for="startTime">Start (seconds)</label>
           <input id="startTime" type="number" class="form-input" value="0" min="0" step="0.1" />
@@ -115,7 +119,7 @@
           <label class="format-option"><input type="radio" name="format" value="ogg" /> OGG</label>
         </div>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+      <div style="display:grid;grid-template-columns:var(--cols-2);gap:1rem;">
         <div class="form-group">
           <label class="form-label" for="bitrate">Bitrate (MP3)</label>
           <select id="bitrate" class="form-select">
@@ -150,13 +154,13 @@
 </div>
 
 <button id="support-fab" aria-label="Support this project">☕ Support</button>
-<div id="support-modal" class="hidden" role="dialog" aria-modal="true">
+<div id="support-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="support-title">
   <div class="modal-box">
-    <h3 class="modal-title">Support This Project</h3>
+    <h2 class="modal-title" id="support-title">Support this project</h2>
     <p class="modal-body">These tools are free and run entirely in your browser. If they've been helpful, consider supporting!</p>
     <div style="display:flex;flex-direction:column;gap:.6rem;">
-      <a href="https://saweria.co/ahmad25kamel" target="_blank" rel="noopener noreferrer" class="btn btn-lg" style="background:#f97316;color:#fff;justify-content:center;">☕ Saweria (Indonesia)</a>
-      <a href="https://github.com/sponsors/ahmad25kamel" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-primary" style="justify-content:center;">💖 GitHub Sponsors</a>
+      <a href="https://saweria.co/ahmad25kamel" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-primary">☕ Saweria (Indonesia)</a>
+      <a href="https://github.com/sponsors/ahmad25kamel" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-gray">💖 GitHub Sponsors</a>
     </div>
     <button id="support-modal-close" class="btn btn-gray" style="width:100%;margin-top:.75rem;">Close</button>
   </div>
@@ -165,7 +169,7 @@
 <footer class="site-footer">
   <div class="container">
     <div class="footer-links">
-      <a href="/">← All Tools</a>
+      <a href="/">All tools</a>
       <a href="https://saweria.co/ahmad25kamel" target="_blank" rel="noopener noreferrer">☕ Saweria</a>
       <a href="https://github.com/sponsors/ahmad25kamel" target="_blank" rel="noopener noreferrer">💖 Sponsors</a>
     </div>
@@ -277,7 +281,7 @@ function drawWaveform(buffer) {
   var step = Math.ceil(data.length / w);
   var amp = h / 2;
 
-  ctx.strokeStyle = '#6366f1';
+  ctx.strokeStyle = '#f5b83d';
   ctx.lineWidth = 1;
   ctx.beginPath();
   for (var i = 0; i < w; i++) {

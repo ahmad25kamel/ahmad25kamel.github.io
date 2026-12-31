@@ -18,12 +18,12 @@ This is a privacy-first collection of online tools that run 100% client-side in 
 - Prefer vanilla JavaScript over heavy frameworks
 
 ### 3. Consistent UI/UX
-- Use TailwindCSS for styling (local version when possible)
-- Maintain consistent gradient header: `background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)`
+- Use `assets/css/main.css` for styling. Colors, column sets and fonts are CSS variables at the top of the file; do not hard-code them in pages
+- The look is a workshop shadow board: flat tools hanging on painted silhouettes. Each tool needs an icon `<symbol>` in `assets/img/tools.svg`, named after its file
 - Every tool page must include:
   - Floating support button (bottom-right)
   - Footer with support links
-  - Consistent header with "← Back to Tools" link
+  - Consistent header with an "All tools" link
 
 ### 4. Support & Monetization
 - Only use Indonesia-friendly payment options:
@@ -61,31 +61,10 @@ Each tool in `/tools/` directory must include:
 <meta name="description" content="[Specific tool description]">
 <meta name="keywords" content="[Tool-specific keywords]">
 
-<!-- Local CSS (preferred) or CDN fallback -->
-<link rel="stylesheet" href="../assets/css/minimal-tailwind.css">
+<link rel="stylesheet" href="../assets/css/main.css">
 
-<!-- Consistent header -->
-<header class="gradient-bg text-white py-4">
-  <!-- Header content with back link -->
-</header>
-
-<!-- Main content -->
-<main class="container mx-auto px-4 py-8">
-  <!-- Tool-specific content -->
-</main>
-
-<!-- Footer -->
-<footer class="bg-gray-800 text-white py-8">
-  <!-- Support message -->
-</footer>
-
-<!-- Floating support button -->
-<button id="supportBtn" class="floating-btn">☕ Support</button>
-
-<!-- Support modal -->
-<div id="supportModal">
-  <!-- Saweria and GitHub Sponsors links only -->
-</div>
+<!-- Copy the navbar, .tool-hero header, footer, #support-fab button and
+     #support-modal from an existing tool page, such as tools/merge-pdf.html -->
 ```
 
 ### Assets Structure
@@ -100,7 +79,7 @@ Each tool in `/tools/` directory must include:
 1. Create HTML file in `/tools/` directory
 2. Follow the consistent template structure
 3. Include proper SEO meta tags
-4. Add to main page navigation
+4. Add to a group on the main page. `data-takes` lists the file kinds it opens (`pdf`, `image`, `audio`, `csv`, `json` or `any`)
 5. Update sitemap.xml
 6. Test all functionality offline
 
