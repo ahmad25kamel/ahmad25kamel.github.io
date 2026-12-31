@@ -38,6 +38,7 @@ jobs:
           mkdir -p dist
           cp -r assets tools dist/
           cp index.html dist/
+          cp google*.html dist/   # Search Console verification
           [ -f sitemap.xml ] && cp sitemap.xml dist/
           [ -f robots.txt ] && cp robots.txt dist/
           [ -f favicon.ico ] && cp favicon.ico dist/
