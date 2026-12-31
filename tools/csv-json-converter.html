@@ -3,7 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CSV ↔ JSON Converter – PrivTools</title>
+  <title>CSV to JSON &amp; JSON to CSV Converter – PrivTools</title>
+  <meta name="description" content="Convert CSV to JSON or JSON to CSV, choose the delimiter, flatten nested objects and validate your data. Free, and your data stays in your browser." />
+  <meta name="keywords" content="csv to json, json to csv, csv json converter, json validator, csv validator" />
+  <link rel="canonical" href="https://ahmad25kamel.github.io/tools/csv-json-converter.html" />
+  <meta property="og:title" content="CSV to JSON &amp; JSON to CSV Converter" />
+  <meta property="og:description" content="Convert CSV to JSON or JSON to CSV, choose the delimiter, flatten nested objects and validate your data. Free, and your data stays in your browser." />
+  <meta property="og:url" content="https://ahmad25kamel.github.io/tools/csv-json-converter.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PrivTools" />
+  <meta property="og:image" content="https://ahmad25kamel.github.io/assets/img/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="PrivTools: free tools for PDFs, images, audio and text that run in your browser" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "CSV ↔ JSON Converter", "url": "https://ahmad25kamel.github.io/tools/csv-json-converter.html", "description": "Convert CSV to JSON or JSON to CSV, choose the delimiter, flatten nested objects and validate your data. Free, and your data stays in your browser.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Ahmad Kamel", "url": "https://ahmadkamel.my.id/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PrivTools", "item": "https://ahmad25kamel.github.io/"}, {"@type": "ListItem", "position": 2, "name": "CSV ↔ JSON Converter"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
   <script>try{var t=localStorage.getItem('pt-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))</script>
   <link rel="stylesheet" href="../assets/css/main.css" />
@@ -173,61 +187,34 @@ document.querySelectorAll('.tab-btn').forEach(function(btn) {
 /* ── parseCSV ── */
 function parseCSV(text, delimiter, hasHeader) {
   delimiter = delimiter || ',';
-  var lines = [];
-  var cur = '';
-  var inQuotes = false;
+  // One pass over the text, so quotes protect delimiters and line breaks alike
+  var rows = [], row = [], field = '', inQuotes = false;
+  function endRow() {
+    row.push(field); field = '';
+    if (row.length > 1 || row[0].trim()) rows.push(row);   // skip blank lines
+    row = [];
+  }
   for (var i = 0; i < text.length; i++) {
     var ch = text[i];
-    if (ch === '"') {
-      if (inQuotes && text[i+1] === '"') { cur += '"'; i++; }
-      else inQuotes = !inQuotes;
-    } else if (ch === '\n' && !inQuotes) {
-      lines.push(cur);
-      cur = '';
-    } else if (ch === '\r' && !inQuotes) {
-      // skip CR
-    } else {
-      cur += ch;
+    if (inQuotes) {
+      if (ch !== '"') field += ch;
+      else if (text[i + 1] === '"') { field += '"'; i++; }
+      else inQuotes = false;
     }
+    else if (ch === '"') inQuotes = true;
+    else if (ch === delimiter) { row.push(field); field = ''; }
+    else if (ch === '\n') endRow();
+    else if (ch !== '\r') field += ch;
   }
-  if (cur) lines.push(cur);
+  endRow();
 
-  function splitLine(line) {
-    var fields = [];
-    var f = '';
-    var inQ = false;
-    for (var j = 0; j < line.length; j++) {
-      var c = line[j];
-      if (c === '"') {
-        if (inQ && line[j+1] === '"') { f += '"'; j++; }
-        else inQ = !inQ;
-      } else if (c === delimiter && !inQ) {
-        fields.push(f); f = '';
-      } else {
-        f += c;
-      }
-    }
-    fields.push(f);
-    return fields;
-  }
-
-  if (lines.length === 0) return [];
-
-  var headers = hasHeader ? splitLine(lines[0]) : null;
-  var dataLines = hasHeader ? lines.slice(1) : lines;
-  var result = [];
-  dataLines.forEach(function(line) {
-    if (!line.trim()) return;
-    var fields = splitLine(line);
-    if (hasHeader) {
-      var obj = {};
-      headers.forEach(function(h, idx) { obj[h] = fields[idx] !== undefined ? fields[idx] : ''; });
-      result.push(obj);
-    } else {
-      result.push(fields);
-    }
+  var headers = hasHeader ? rows.shift() || [] : null;
+  var data = !hasHeader ? rows : rows.map(function(fields) {
+    var obj = {};
+    headers.forEach(function(h, idx) { obj[h] = fields[idx] !== undefined ? fields[idx] : ''; });
+    return obj;
   });
-  return { headers: headers, data: result, rowCount: dataLines.filter(function(l){ return l.trim(); }).length, colCount: headers ? headers.length : (result[0] ? result[0].length : 0) };
+  return { headers: headers, data: data, rowCount: rows.length, colCount: headers ? headers.length : (rows[0] ? rows[0].length : 0) };
 }
 
 /* ── flattenObject ── */

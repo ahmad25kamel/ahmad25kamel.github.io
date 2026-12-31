@@ -19,6 +19,8 @@ assets/js/vendor/pdf.worker.min.js
 assets/js/vendor/pdf-lib.min.js
 assets/js/vendor/jszip.min.js
 assets/js/vendor/lame.min.js
+assets/js/vendor/qrcode-generator.js
+assets/js/vendor/jsQR.js
 
 # Test coverage
 coverage/
