@@ -1,5 +1,5 @@
 /* PrivTools — shared.js
-   Theme toggle, support modal, toast notifications, scroll reveal */
+   Theme toggle, support modal, toast notifications, drop zones, file handoff */
 
 (function () {
   'use strict';
@@ -16,11 +16,7 @@
     document.documentElement.setAttribute('data-theme', theme);
     if (save) { try { localStorage.setItem(THEME_KEY, theme); } catch(_) {} }
     const btn = document.getElementById('theme-toggle');
-    if (btn) {
-      btn.innerHTML = theme === 'dark'
-        ? '<span aria-hidden="true">☀️</span><span>Light</span>'
-        : '<span aria-hidden="true">🌙</span><span>Dark</span>';
-    }
+    if (btn) btn.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
     window.dispatchEvent(new CustomEvent('themeChanged', { detail: { theme } }));
   }
 
@@ -47,6 +43,7 @@
     if (!c) {
       c = document.createElement('div');
       c.id = 'toast-container';
+      c.setAttribute('role', 'status');
       document.body.appendChild(c);
     }
     return c;
@@ -76,26 +73,99 @@
     const closeBtn = document.getElementById('support-modal-close');
     if (!fab || !modal) return;
 
-    fab.addEventListener('click', function () { modal.classList.remove('hidden'); });
-    if (closeBtn) closeBtn.addEventListener('click', function () { modal.classList.add('hidden'); });
-    modal.addEventListener('click', function (e) {
-      if (e.target === modal) modal.classList.add('hidden');
-    });
+    function open() {
+      modal.classList.remove('hidden');
+      const first = modal.querySelector('a, button');
+      if (first) first.focus();
+    }
+    function close() {
+      if (modal.classList.contains('hidden')) return;
+      modal.classList.add('hidden');
+      fab.focus();
+    }
+
+    fab.addEventListener('click', open);
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') modal.classList.add('hidden');
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') { close(); return; }
+      if (e.key !== 'Tab') return;
+      const items = modal.querySelectorAll('a, button');
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
   }
 
-  /* ── Scroll reveal ───────────────────────────────────────── */
-  function initReveal() {
-    const els = document.querySelectorAll('.reveal');
-    if (!els.length) return;
-    const obs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add('visible'); obs.unobserve(entry.target); }
+  /* ── Drop zones work from the keyboard ───────────────────── */
+  function initDropZones() {
+    document.querySelectorAll('.drop-zone').forEach(function (zone) {
+      zone.tabIndex = 0;
+      zone.setAttribute('role', 'button');
+      zone.addEventListener('keydown', function (e) {
+        if (e.target !== zone || (e.key !== 'Enter' && e.key !== ' ')) return;
+        e.preventDefault();
+        zone.click();
       });
-    }, { threshold: 0.1 });
-    els.forEach(function (el) { obs.observe(el); });
+    });
+  }
+
+  /* ── File handoff: home page → tool page ─────────────────────
+     The home page keeps the chosen files in IndexedDB on this device,
+     then opens a tool with #file. The tool takes them and deletes them. */
+  function handoffStore(mode, work) {
+    return new Promise(function (resolve, reject) {
+      const req = indexedDB.open('pt-handoff', 1);
+      req.onupgradeneeded = function () { req.result.createObjectStore('files'); };
+      req.onerror = function () { reject(req.error); };
+      req.onsuccess = function () {
+        const db = req.result;
+        const tx = db.transaction('files', mode);
+        const out = work(tx.objectStore('files'));
+        tx.oncomplete = function () { db.close(); resolve(out && out.result); };
+        tx.onerror = tx.onabort = function () { db.close(); reject(tx.error); };
+      };
+    });
+  }
+
+  window.handOffFiles = function (files) {
+    return handoffStore('readwrite', function (st) { st.put(files, 'current'); });
+  };
+
+  function accepts(input, file) {
+    const rules = input.accept.split(',').map(function (r) { return r.trim().toLowerCase(); }).filter(Boolean);
+    if (!rules.length) return true;
+    const name = file.name.toLowerCase(), type = file.type.toLowerCase();
+    return rules.some(function (r) {
+      if (r[0] === '.') return name.endsWith(r);
+      if (r.endsWith('/*')) return type.startsWith(r.slice(0, -1));
+      return type === r;
+    });
+  }
+
+  function receiveFiles() {
+    if (location.hash !== '#file') return;
+    history.replaceState(null, '', location.pathname + location.search);
+    handoffStore('readwrite', function (st) {
+      const got = st.get('current');
+      st.delete('current');
+      return got;
+    }).then(function (files) {
+      if (!files || !files.length) return;
+      const input = Array.from(document.querySelectorAll('main input[type="file"]'))
+        .find(function (i) { return accepts(i, files[0]); });
+      if (!input) return;
+      const panel = input.closest('.tab-panel');
+      if (panel && !panel.classList.contains('active')) {
+        const tab = document.querySelector('.tab-btn[data-tab="' + panel.id.replace('tab-', '') + '"]');
+        if (tab) tab.click();
+      }
+      const dt = new DataTransfer();
+      (input.multiple ? files : files.slice(0, 1)).forEach(function (f) { dt.items.add(f); });
+      input.files = dt.files;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }).catch(function () { showToast('Choose the file again to open it here', 'warning'); });
   }
 
   /* ── Clipboard helper ────────────────────────────────────── */
@@ -135,7 +205,8 @@
   function init() {
     initTheme();
     initSupportModal();
-    initReveal();
+    initDropZones();
+    receiveFiles();
   }
 
   if (document.readyState === 'loading') {
