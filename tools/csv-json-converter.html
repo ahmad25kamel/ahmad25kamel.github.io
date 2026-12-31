@@ -187,61 +187,34 @@ document.querySelectorAll('.tab-btn').forEach(function(btn) {
 /* ── parseCSV ── */
 function parseCSV(text, delimiter, hasHeader) {
   delimiter = delimiter || ',';
-  var lines = [];
-  var cur = '';
-  var inQuotes = false;
+  // One pass over the text, so quotes protect delimiters and line breaks alike
+  var rows = [], row = [], field = '', inQuotes = false;
+  function endRow() {
+    row.push(field); field = '';
+    if (row.length > 1 || row[0].trim()) rows.push(row);   // skip blank lines
+    row = [];
+  }
   for (var i = 0; i < text.length; i++) {
     var ch = text[i];
-    if (ch === '"') {
-      if (inQuotes && text[i+1] === '"') { cur += '"'; i++; }
-      else inQuotes = !inQuotes;
-    } else if (ch === '\n' && !inQuotes) {
-      lines.push(cur);
-      cur = '';
-    } else if (ch === '\r' && !inQuotes) {
-      // skip CR
-    } else {
-      cur += ch;
+    if (inQuotes) {
+      if (ch !== '"') field += ch;
+      else if (text[i + 1] === '"') { field += '"'; i++; }
+      else inQuotes = false;
     }
+    else if (ch === '"') inQuotes = true;
+    else if (ch === delimiter) { row.push(field); field = ''; }
+    else if (ch === '\n') endRow();
+    else if (ch !== '\r') field += ch;
   }
-  if (cur) lines.push(cur);
+  endRow();
 
-  function splitLine(line) {
-    var fields = [];
-    var f = '';
-    var inQ = false;
-    for (var j = 0; j < line.length; j++) {
-      var c = line[j];
-      if (c === '"') {
-        if (inQ && line[j+1] === '"') { f += '"'; j++; }
-        else inQ = !inQ;
-      } else if (c === delimiter && !inQ) {
-        fields.push(f); f = '';
-      } else {
-        f += c;
-      }
-    }
-    fields.push(f);
-    return fields;
-  }
-
-  if (lines.length === 0) return [];
-
-  var headers = hasHeader ? splitLine(lines[0]) : null;
-  var dataLines = hasHeader ? lines.slice(1) : lines;
-  var result = [];
-  dataLines.forEach(function(line) {
-    if (!line.trim()) return;
-    var fields = splitLine(line);
-    if (hasHeader) {
-      var obj = {};
-      headers.forEach(function(h, idx) { obj[h] = fields[idx] !== undefined ? fields[idx] : ''; });
-      result.push(obj);
-    } else {
-      result.push(fields);
-    }
+  var headers = hasHeader ? rows.shift() || [] : null;
+  var data = !hasHeader ? rows : rows.map(function(fields) {
+    var obj = {};
+    headers.forEach(function(h, idx) { obj[h] = fields[idx] !== undefined ? fields[idx] : ''; });
+    return obj;
   });
-  return { headers: headers, data: result, rowCount: dataLines.filter(function(l){ return l.trim(); }).length, colCount: headers ? headers.length : (result[0] ? result[0].length : 0) };
+  return { headers: headers, data: data, rowCount: rows.length, colCount: headers ? headers.length : (rows[0] ? rows[0].length : 0) };
 }
 
 /* ── flattenObject ── */

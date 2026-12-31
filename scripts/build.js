@@ -6,6 +6,8 @@ const vendors = [
   ['node_modules/pdf-lib/dist/pdf-lib.min.js',        'assets/js/vendor/pdf-lib.min.js'],
   ['node_modules/jszip/dist/jszip.min.js',            'assets/js/vendor/jszip.min.js'],
   ['node_modules/lamejs/lame.min.js',                 'assets/js/vendor/lame.min.js'],
+  ['node_modules/qrcode-generator/dist/qrcode.js',      'assets/js/vendor/qrcode-generator.js'],
+  ['node_modules/jsqr/dist/jsQR.js',                    'assets/js/vendor/jsQR.js'],
 ];
 
 mkdirSync('assets/js/vendor', { recursive: true });

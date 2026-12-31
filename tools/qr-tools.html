@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QR Code Tools – PrivTools</title>
+  <title>Free QR Code Generator &amp; Reader – PrivTools</title>
+  <meta name="description" content="Turn a link or text into a QR code and save it as PNG or SVG, or read a QR code from a picture or your camera. Free, and it all runs in your browser." />
+  <meta name="keywords" content="qr code generator, qr code reader, scan qr code from image, free qr code, qr code svg" />
   <link rel="canonical" href="https://ahmad25kamel.github.io/tools/qr-tools.html" />
-  <meta property="og:title" content="QR Code Tools" />
+  <meta property="og:title" content="Free QR Code Generator &amp; Reader" />
+  <meta property="og:description" content="Turn a link or text into a QR code and save it as PNG or SVG, or read a QR code from a picture or your camera. Free, and it all runs in your browser." />
   <meta property="og:url" content="https://ahmad25kamel.github.io/tools/qr-tools.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="PrivTools" />
@@ -14,6 +17,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="PrivTools: free tools for PDFs, images, audio and text that run in your browser" />
   <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "QR Code Tools", "url": "https://ahmad25kamel.github.io/tools/qr-tools.html", "description": "Turn a link or text into a QR code and save it as PNG or SVG, or read a QR code from a picture or your camera. Free, and it all runs in your browser.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Ahmad Kamel", "url": "https://ahmadkamel.my.id/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PrivTools", "item": "https://ahmad25kamel.github.io/"}, {"@type": "ListItem", "position": 2, "name": "QR Code Tools"}]}]}</script>
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
   <script>try{var t=localStorage.getItem('pt-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))</script>
   <link rel="stylesheet" href="../assets/css/main.css" />
@@ -161,8 +165,8 @@
   </div>
 </footer>
 
-<script src="../assets/js/vendor/qrcode.min.js"></script>
-<script src="../assets/js/vendor/qr-reader-simple.js"></script>
+<script src="../assets/js/vendor/qrcode-generator.js"></script>
+<script src="../assets/js/vendor/jsQR.js"></script>
 <script src="../assets/js/shared.js"></script>
 <script>
 /* ── Tab switching ── */
@@ -179,6 +183,7 @@ document.querySelectorAll('.tab-btn').forEach(function(btn) {
 /* ── Generate ── */
 var qrCodeContainer = document.getElementById('qrCodeContainer');
 var qrActions = document.getElementById('qrActions');
+var qrSvg = '';
 
 document.getElementById('generateBtn').addEventListener('click', generateQR);
 
@@ -194,34 +199,50 @@ function generateQR() {
   qrCodeContainer.innerHTML = '';
   qrActions.classList.add('hidden');
 
-  var correctLevelMap = { L: QRCode.CorrectLevel.L, M: QRCode.CorrectLevel.M, Q: QRCode.CorrectLevel.Q, H: QRCode.CorrectLevel.H };
-
+  var qr = qrcode(0, ecLevel);   // 0 picks the smallest version that fits
   try {
-    new QRCode(qrCodeContainer, {
-      text: text,
-      width: size,
-      height: size,
-      colorDark: fg,
-      colorLight: bg,
-      correctLevel: correctLevelMap[ecLevel]
-    });
-    setTimeout(function() {
-      qrActions.classList.remove('hidden');
-    }, 200);
+    qr.addData(unescape(encodeURIComponent(text)), 'Byte');   // UTF-8 bytes
+    qr.make();
   } catch (e) {
-    window.showToast('Failed to generate QR: ' + e.message, 'error');
+    window.showToast('That text is too long for a QR code. Shorten it or lower the error correction.', 'error');
+    return;
   }
+
+  // Whole-pixel modules plus the 4-module margin scanners need. Dense codes grow past the chosen size.
+  var count = qr.getModuleCount();
+  var cell = Math.max(2, Math.floor(size / (count + 8)));
+  var full = Math.max(size, cell * (count + 8));
+  var start = Math.floor((full - cell * count) / 2);
+
+  var canvas = document.createElement('canvas');
+  canvas.width = canvas.height = full;
+  canvas.style.maxWidth = '100%';
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', 'QR code');
+  var ctx = canvas.getContext('2d');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, full, full);
+  ctx.fillStyle = fg;
+  var path = '';
+  for (var r = 0; r < count; r++) {
+    for (var c = 0; c < count; c++) {
+      if (!qr.isDark(r, c)) continue;
+      var x = start + c * cell, y = start + r * cell;
+      ctx.fillRect(x, y, cell, cell);
+      path += 'M' + x + ' ' + y + 'h' + cell + 'v' + cell + 'h-' + cell + 'z';
+    }
+  }
+  qrSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + full + '" height="' + full + '" viewBox="0 0 ' + full + ' ' + full + '" shape-rendering="crispEdges">' +
+    '<path fill="' + bg + '" d="M0 0h' + full + 'v' + full + 'H0z"/><path fill="' + fg + '" d="' + path + '"/></svg>';
+  qrCodeContainer.appendChild(canvas);
+  qrActions.classList.remove('hidden');
 }
 
 document.getElementById('downloadQR').addEventListener('click', function() {
   var format = document.getElementById('qrFormat').value;
-  if (format === 'svg') {
-    var svg = qrCodeContainer.querySelector('svg');
-    if (svg) {
-      var svgData = new XMLSerializer().serializeToString(svg);
-      window.downloadText(svgData, 'qrcode.svg', 'image/svg+xml');
-      return;
-    }
+  if (format === 'svg' && qrSvg) {
+    window.downloadText(qrSvg, 'qrcode.svg', 'image/svg+xml');
+    return;
   }
   var canvas = qrCodeContainer.querySelector('canvas');
   if (!canvas) { window.showToast('Generate a QR code first', 'error'); return; }
@@ -269,14 +290,35 @@ qrFileInput.addEventListener('change', function() {
 });
 
 function readQRFromFile(file) {
-  if (typeof qrReadFile === 'function') {
-    qrReadFile(file, function(result, error) {
-      if (error || !result) { window.showToast('Could not decode QR code from image', 'error'); return; }
-      showDecoded(result);
-    });
-  } else {
-    window.showToast('QR reader library not loaded', 'error');
+  createImageBitmap(file).then(function(img) {
+    var result = decodeQR(img);
+    if (result === null) window.showToast('No QR code found in that image', 'error');
+    else showDecoded(result);
+  }).catch(function() {
+    window.showToast('Could not open that image', 'error');
+  });
+}
+
+// Large photos decode more reliably when scaled down, so try a few sizes
+function decodeQR(img) {
+  var longest = Math.max(img.width, img.height);
+  var sizes = [1600, 800, 400].filter(function(s) { return s < longest; });
+  if (longest <= 1600) sizes.unshift(longest);
+  for (var i = 0; i < sizes.length; i++) {
+    var scale = sizes[i] / longest;
+    var w = Math.max(1, Math.round(img.width * scale)), h = Math.max(1, Math.round(img.height * scale));
+    var pad = Math.ceil(sizes[i] * .1);   // white edge, for codes cropped without a margin
+    var canvas = document.createElement('canvas');
+    canvas.width = w + pad * 2;
+    canvas.height = h + pad * 2;
+    var ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, pad, pad, w, h);
+    var found = jsQR(ctx.getImageData(0, 0, canvas.width, canvas.height).data, canvas.width, canvas.height);
+    if (found && found.data) return found.data;
   }
+  return null;
 }
 
 function showDecoded(text) {

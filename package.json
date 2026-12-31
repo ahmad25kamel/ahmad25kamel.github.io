@@ -10,7 +10,9 @@
     "pdfjs-dist": "3.11.174",
     "pdf-lib": "^1.17.1",
     "jszip": "^3.10.1",
-    "lamejs": "^1.2.1"
+    "lamejs": "^1.2.1",
+    "qrcode-generator": "^2.0.4",
+    "jsqr": "^1.4.0"
   },
   "keywords": ["privacy", "tools", "client-side", "browser", "pdf", "image", "qr"],
   "author": "Ahmad Kamel",
